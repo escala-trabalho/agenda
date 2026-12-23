@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14213d">
+<title>Meu Controle de Trabalho</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--text:#172033;--muted:#718096;--line:#e5eaf2;--blue:#2563eb;--purple:#7c3aed;--green:#0f9d70;--orange:#ea8a16}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--text);background:var(--bg)}
+header{background:linear-gradient(120deg,#14213d,#244b83);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 15px 16px}
+.head{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:clamp(20px,5vw,28px);margin:0;font-weight:800}.sub{font-size:12px;color:#d5e2f7;margin-top:3px}
+.iconbtn{width:44px;height:44px;border:1px solid #ffffff55;background:#ffffff18;color:white;border-radius:13px;font-size:22px;display:grid;place-items:center;cursor:pointer;flex:none}
+main{max-width:1100px;margin:14px auto;padding:0 12px 28px}
+.toolbar{background:white;border:1px solid var(--line);border-radius:15px;padding:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.monthnav{display:flex;align-items:center;gap:7px;min-width:0}.monthnav button{width:38px;height:38px;border:0;border-radius:10px;background:#eef3fb;color:#243b60;font-size:22px;cursor:pointer}
+#monthTitle{font-size:clamp(15px,3.8vw,19px);font-weight:800;min-width:130px;text-align:center;text-transform:capitalize}
+.actions{display:flex;gap:6px}.btn{border:0;border-radius:10px;padding:10px 12px;font-weight:700;font-size:13px;cursor:pointer}.blue{background:var(--blue);color:white}.soft{background:#edf1f7;color:#334155}
+.legend{display:flex;gap:12px;flex-wrap:wrap;padding:2px 3px 12px;font-size:11px;color:#536176}.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.calendar-wrap{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 5px 18px #17203308}
+.weekdays,.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.weekdays{background:#f8faff;border-bottom:1px solid var(--line)}.weekdays div{text-align:center;padding:11px 1px;font-size:11px;font-weight:800;color:#66748a}
+.day{min-height:clamp(82px,13vw,122px);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 5px;cursor:pointer;background:white;min-width:0}
+.day:nth-child(7n){border-right:0}.day.other{background:#fafbfd;color:#b5bfcd}.day.today{outline:2px solid var(--blue);outline-offset:-2px;background:#f2f7ff}
+.daynum{font-size:12px;font-weight:800;margin-bottom:5px;display:flex;justify-content:space-between}.todaytag{font-size:8px;color:var(--blue)}
+.event{display:block;border-radius:5px;padding:4px 4px;margin:3px 0;font-size:clamp(8px,1.4vw,10px);line-height:1.2;font-weight:750;overflow-wrap:anywhere}
+.e1{background:#dbeafe;color:#1d4ed8;border-left:3px solid #2563eb}.e2{background:#ede9fe;color:#6d28d9;border-left:3px solid #7c3aed}.e3{background:#d1fae5;color:#047857;border-left:3px solid #0f9d70}.e4{background:#ffedd5;color:#9a4d08;border-left:3px solid #ea8a16}.e5{background:#fff1b8;color:#713f12;border:1px solid #f59e0b;border-left:4px solid #d97706;font-weight:850;box-shadow:0 1px 3px #92400e20}
+.settings{display:none;margin-top:14px;background:white;border:1px solid var(--line);border-radius:16px;padding:16px}.settings.open{display:block}.settings h2{font-size:18px;margin:0 0 8px}.settings h3{font-size:15px;margin:18px 0 7px}.small{font-size:12px;color:var(--muted);line-height:1.55}
+label{font-size:12px;font-weight:750;color:#56647a;display:block;margin:11px 0 5px}
+input,select,textarea{width:100%;border:1px solid #dce3ed;border-radius:10px;padding:11px;font:inherit;font-size:16px;background:white;color:var(--text);min-height:44px}
+textarea{min-height:75px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.setting-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.stat{background:white;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.stat strong{display:block;font-size:21px}.stat span{font-size:10px;color:var(--muted)}
+dialog{border:0;border-radius:17px;padding:0;width:min(460px,calc(100% - 22px));box-shadow:0 20px 60px #0f172a40}dialog::backdrop{background:#0f172a80}.modalhead{padding:15px 18px;background:#f7f9fd;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modalbody{padding:16px 18px}.close{background:transparent;border:0;font-size:24px}
+@media(max-width:600px){
+ header{padding-left:13px;padding-right:13px}main{padding:0 7px 24px;margin-top:9px}
+ .toolbar{padding:7px;border-radius:12px}#monthTitle{min-width:112px}.monthnav{gap:4px}.monthnav button{width:34px;height:36px}.btn{padding:10px 9px;font-size:12px}
+ .day{min-height:clamp(66px,18vw,94px);padding:4px 2px}.daynum{font-size:11px;margin-bottom:3px}.event{padding:3px 2px;margin:2px 0;font-size:clamp(7px,2.15vw,9px);border-left-width:2px}
+ .weekdays div{font-size:9px;padding:9px 0}.legend{gap:8px;font-size:10px}.stats{gap:5px}.stat{padding:8px 3px}.stat strong{font-size:18px}.stat span{font-size:9px}
+}
+@media(max-width:360px){#monthTitle{min-width:100px;font-size:14px}.btn{font-size:11px;padding:9px 7px}.day{min-height:62px}}
+@media print{header .iconbtn,.toolbar .actions,.settings,.stats{display:none!important}body{background:white}.day{min-height:105px}}
+</style>
+</head>
+<body>
+<header><div class="head"><div><h1>Meu Controle de Trabalho</h1><div class="sub">Calendário das suas duas escalas</div></div><button class="iconbtn" onclick="toggleSettings()" aria-label="Configurações" title="Configurações">⚙</button></div></header>
+<main>
+ <section class="toolbar">
+  <div class="monthnav"><button onclick="changeMonth(-1)" aria-label="Mês anterior">‹</button><div id="monthTitle"></div><button onclick="changeMonth(1)" aria-label="Próximo mês">›</button></div>
+  <div class="actions"><button class="btn soft" onclick="goToday()">Hoje</button><button class="btn blue" onclick="downloadPNG()">PNG</button></div>
+ </section>
+ <div class="legend">
+  <span><i class="dot" style="background:#2563eb"></i>Serviço 1</span>
+  <span><i class="dot" style="background:#7c3aed"></i>12x36 noturno</span>
+  <span><i class="dot" style="background:#0f9d70"></i>Folga</span>
+  <span><i class="dot" style="background:#ea8a16"></i>Outro</span>
+ </div>
+ <section class="calendar-wrap" id="calendarCapture">
+  <div class="weekdays"><div>DOM</div><div>SEG</div><div>TER</div><div>QUA</div><div>QUI</div><div>SEX</div><div>SÁB</div></div>
+  <div class="calendar" id="calendar"></div>
+ </section>
+ <section class="stats">
+  <div class="stat"><strong id="countWeek">0</strong><span>Serviço 1 no mês</span></div>
+  <div class="stat"><strong id="countNight">0</strong><span>Plantões noturnos</span></div>
+  <div class="stat"><strong id="countOther">0</strong><span>Outros registros</span></div>
+ </section>
+ <section class="settings" id="settingsPanel">
+  <h2>⚙ Configurações</h2>
+  <p class="small">Ajuste os nomes dos serviços e a data de referência do plantão. O Serviço 1 é preenchido de segunda a sexta. O 12x36 alterna um dia de trabalho e um dia de descanso a partir da data escolhida.</p>
+  <label>Data de um plantão noturno (referência 12x36)</label><input type="date" id="anchorDate">
+  <label>Nome do Serviço 1</label><input id="job1Name" value="Serviço 1 — Segunda a sexta">
+  <label>Nome do Serviço 2</label><input id="job2Name" value="Serviço 2 — 12x36 noturno">
+  <div class="setting-actions"><button class="btn blue" onclick="saveSettings()">Salvar escala</button></div>
+  <h3>Como usar</h3>
+  <p class="small">• Toque em qualquer dia do calendário para editar.<br>• Você pode marcar os dois serviços no mesmo dia.<br>• Marque folga, outro compromisso e escreva observações.<br>• Use o botão PNG para gerar uma imagem do mês visível.<br>• Seus registros são gravados localmente neste aparelho, sem precisar criar conta.</p>
+  <h3>Backup dos seus dados</h3>
+  <p class="small">Exporte um backup para guardar seus registros ou importar em outro aparelho.</p>
+  <div class="setting-actions"><button class="btn soft" onclick="exportData()">Exportar backup</button><button class="btn soft" onclick="$('importFile').click()">Importar backup</button><button class="btn soft" onclick="window.print()">Imprimir / PDF</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div>
+  <p class="small" id="saveStatus">Dados salvos localmente no navegador.</p>
+ </section>
+</main>
+<dialog id="editor">
+ <div class="modalhead"><strong id="editTitle">Editar dia</strong><button class="close" onclick="$('editor').close()">×</button></div>
+ <div class="modalbody">
+  <div class="formgrid"><div><label>Serviço 1</label><select id="j1"><option value="">Não trabalho</option><option value="1">Trabalho</option></select></div><div><label>Serviço 2</label><select id="j2"><option value="">Não trabalho</option><option value="2">Plantão noturno</option></select></div></div>
+  <label>Outro registro</label><select id="other"><option value="">Nenhum</option><option value="off">Folga</option><option value="custom">Personalizado</option></select>
+  <label>Descrição / observações</label><textarea id="notes" placeholder="Ex.: troca de plantão, horário, compromisso..."></textarea>
+  <div class="setting-actions"><button class="btn blue" onclick="saveDay()">Salvar dia</button><button class="btn soft" onclick="clearDay()">Limpar alterações</button></div>
+ </div>
+</dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const today=new Date();let viewYear=today.getFullYear(),viewMonth=today.getMonth(),editingKey=null;
+const pad=n=>String(n).padStart(2,'0'),keyOf=(y,m,d)=>`${y}-${pad(m+1)}-${pad(d)}`,todayKey=()=>keyOf(today.getFullYear(),today.getMonth(),today.getDate());
+let data=JSON.parse(localStorage.getItem('workCalendarData')||'{}');
+let settings=JSON.parse(localStorage.getItem('workCalendarSettings')||'{}');
+$('anchorDate').value=settings.anchorDate||'';$('job1Name').value=settings.job1Name||'Serviço 1 — Segunda a sexta';$('job2Name').value=settings.job2Name||'Serviço 2 — 12x36 noturno';
+function toggleSettings(){$('settingsPanel').classList.toggle('open');if($('settingsPanel').classList.contains('open'))$('settingsPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+function saveAll(){localStorage.setItem('workCalendarData',JSON.stringify(data));localStorage.setItem('workCalendarSettings',JSON.stringify(settings));$('saveStatus').textContent='Salvo localmente neste navegador.'}
+function saveSettings(){settings={anchorDate:$('anchorDate').value,job1Name:$('job1Name').value.trim()||'Serviço 1',job2Name:$('job2Name').value.trim()||'Serviço 2'};saveAll();render()}
+function autoFor(key){const [y,m,d]=key.split('-').map(Number),date=new Date(y,m-1,d),wd=date.getDay();let a={j1:wd>=1&&wd<=5,j2:false,other:'',notes:'',rest12x36:false};if(settings.anchorDate){const [ay,am,ad]=settings.anchorDate.split('-').map(Number),anchor=new Date(ay,am-1,ad),diff=Math.round((date-anchor)/86400000);a.j2=((diff%2)+2)%2===0;a.rest12x36=!a.j2}return a}
+function dayData(key){const automatic=autoFor(key);if(!data[key])return automatic;return {...automatic,...data[key],rest12x36:!!automatic.rest12x36&&!data[key].j2&&data[key].other!=='off'}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ $('monthTitle').textContent=new Date(viewYear,viewMonth,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+ const first=new Date(viewYear,viewMonth,1),start=new Date(viewYear,viewMonth,1-first.getDay()),cal=$('calendar');cal.innerHTML='';let c1=0,c2=0,c3=0;
+ for(let i=0;i<42;i++){let dt=new Date(start);dt.setDate(start.getDate()+i);let key=keyOf(dt.getFullYear(),dt.getMonth(),dt.getDate()),v=dayData(key),inMonth=dt.getMonth()===viewMonth;if(inMonth){if(v.j1)c1++;if(v.j2)c2++;if(v.other)c3++}
+ let cell=document.createElement('div');cell.className='day'+(!inMonth?' other':'')+(key===todayKey()?' today':'');cell.onclick=()=>openEditor(key);
+ let events='';if(v.j1)events+=`<span class="event e1">${esc(settings.job1Name||'Serviço 1')}</span>`;if(v.j2)events+=`<span class="event e2">${esc(settings.job2Name||'Plantão 12x36')}<br>NOITE</span>`;if(v.rest12x36)events+='<span class="event e3">FOLGA 12x36</span>';if(v.other==='off')events+='<span class="event e3">FOLGA</span>';if(v.other==='custom'&&!v.notes)events+='<span class="event e4">Personalizado</span>';if(v.notes)events+=`<span class="event e5">📝 OBS: ${esc(v.notes)}</span>`;
+ cell.innerHTML=`<div class="daynum"><span>${dt.getDate()}</span>${key===todayKey()?'<span class="todaytag">HOJE</span>':''}</div>${events}`;cal.appendChild(cell)}
+ $('countWeek').textContent=c1;$('countNight').textContent=c2;$('countOther').textContent=c3;
+}
+function changeMonth(n){viewMonth+=n;if(viewMonth<0){viewMonth=11;viewYear--}if(viewMonth>11){viewMonth=0;viewYear++}render()}
+function goToday(){viewYear=today.getFullYear();viewMonth=today.getMonth();render()}
+function openEditor(key){editingKey=key;let v=dayData(key);$('editTitle').textContent='Editar '+new Date(key+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});$('j1').value=v.j1?'1':'';$('j2').value=v.j2?'2':'';$('other').value=v.other||'';$('notes').value=v.notes||'';$('editor').showModal()}
+function saveDay(){data[editingKey]={j1:$('j1').value==='1',j2:$('j2').value==='2',other:$('other').value,notes:$('notes').value.trim()};saveAll();$('editor').close();render()}
+function clearDay(){delete data[editingKey];saveAll();$('editor').close();render()}
+function exportData(){let blob=new Blob([JSON.stringify({settings,data},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-controle-trabalho.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.data||!x.settings)throw Error();data=x.data;settings=x.settings;$('anchorDate').value=settings.anchorDate||'';$('job1Name').value=settings.job1Name||'Serviço 1';$('job2Name').value=settings.job2Name||'Serviço 2';saveAll();render();alert('Backup importado!')}catch{alert('Arquivo de backup inválido.')}};r.readAsText(f);e.target.value=''}
+async function downloadPNG(){if(!window.html2canvas){alert('Não foi possível carregar o gerador de PNG. Verifique a conexão e tente novamente.');return}const area=$('calendarCapture');try{const canvas=await html2canvas(area,{scale:3,backgroundColor:'#ffffff',useCORS:true});const a=document.createElement('a');a.download=`calendario-trabalho-${viewYear}-${pad(viewMonth+1)}.png`;a.href=canvas.toDataURL('image/png');a.click()}catch(e){alert('Não foi possível gerar o PNG. Tente novamente.')}} 
+render();
+</script>
+</body>
+</html>
