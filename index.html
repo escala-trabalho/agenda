@@ -56,6 +56,7 @@ dialog{border:0;border-radius:17px;padding:0;width:min(460px,calc(100% - 22px));
   <span><i class="dot" style="background:#ea8a16"></i>Outro</span>
  </div>
  <section class="calendar-wrap" id="calendarCapture">
+  <div id="pngTitle" style="display:none;text-align:center;padding:18px 10px 14px;background:#ffffff;color:#172033;font-size:28px;font-weight:900;letter-spacing:1px;text-transform:uppercase"></div>
   <div class="weekdays"><div>DOM</div><div>SEG</div><div>TER</div><div>QUA</div><div>QUI</div><div>SEX</div><div>SÁB</div></div>
   <div class="calendar" id="calendar"></div>
  </section>
@@ -118,7 +119,7 @@ function saveDay(){data[editingKey]={j1:$('j1').value==='1',j2:$('j2').value==='
 function clearDay(){delete data[editingKey];saveAll();$('editor').close();render()}
 function exportData(){let blob=new Blob([JSON.stringify({settings,data},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-controle-trabalho.json';a.click();URL.revokeObjectURL(a.href)}
 function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.data||!x.settings)throw Error();data=x.data;settings=x.settings;$('anchorDate').value=settings.anchorDate||'';$('job1Name').value=settings.job1Name||'Serviço 1';$('job2Name').value=settings.job2Name||'Serviço 2';saveAll();render();alert('Backup importado!')}catch{alert('Arquivo de backup inválido.')}};r.readAsText(f);e.target.value=''}
-async function downloadPNG(){if(!window.html2canvas){alert('Não foi possível carregar o gerador de PNG. Verifique a conexão e tente novamente.');return}const area=$('calendarCapture');try{const canvas=await html2canvas(area,{scale:3,backgroundColor:'#ffffff',useCORS:true});const a=document.createElement('a');a.download=`calendario-trabalho-${viewYear}-${pad(viewMonth+1)}.png`;a.href=canvas.toDataURL('image/png');a.click()}catch(e){alert('Não foi possível gerar o PNG. Tente novamente.')}} 
+async function downloadPNG(){if(!window.html2canvas){alert('Não foi possível carregar o gerador de PNG. Verifique a conexão e tente novamente.');return}const area=$('calendarCapture'),title=$('pngTitle');try{title.textContent=new Date(viewYear,viewMonth,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'}).toLocaleUpperCase('pt-BR');title.style.display='block';const canvas=await html2canvas(area,{scale:3,backgroundColor:'#ffffff',useCORS:true});title.style.display='none';const a=document.createElement('a');a.download=`calendario-trabalho-${viewYear}-${pad(viewMonth+1)}.png`;a.href=canvas.toDataURL('image/png');a.click()}catch(e){title.style.display='none';alert('Não foi possível gerar o PNG. Tente novamente.')}} 
 render();
 </script>
 </body>
